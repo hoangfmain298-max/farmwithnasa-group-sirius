@@ -5,51 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TerraPulse Farm Navigators</title>
   <style>
-    :root{--navy:#10243e;--navy2:#1b3555;--green:#55c98a;--gold:#ffc95a;--cream:#f6f0df;--sky:#87c9d6;--red:#df6b67;--ink:#17243a}
-    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}
-    header{height:72px;padding:0 24px;display:flex;align-items:center;gap:14px;background:var(--navy);color:white}.brand{font-size:21px;font-weight:800}.tag{margin-left:auto;color:#bde5d0;font-size:13px}.help{border:0;border-radius:50%;width:38px;height:38px;background:#274663;color:white;font-size:20px;cursor:pointer}
-    main{max-width:1180px;margin:auto;padding:24px}.top{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.panel{background:white;border-radius:16px;padding:18px;box-shadow:0 8px 24px #1c2c4212}
-    h1,h2,h3,p{margin-top:0}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.mode{border:2px solid #e2e7e4;background:white;border-radius:12px;padding:12px;cursor:pointer;text-align:left}.mode.active{border-color:var(--green);background:#effaf4}.mode b{display:block;margin-bottom:4px}
-    #map{position:relative;height:330px;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#79bda3 0 32%,#93caa8 32% 55%,#c8bb74 55% 70%,#6d9f75 70%);box-shadow:inset 0 0 0 1px #00000010}.map-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff20 1px,transparent 1px),linear-gradient(90deg,#ffffff20 1px,transparent 1px);background-size:42px 42px}.parcel{position:absolute;width:52px;height:52px;border:3px solid #fff;border-radius:12px;background:#a9d66f;box-shadow:0 3px 10px #0003;cursor:pointer;display:grid;place-items:center;font-size:24px;transition:.2s}.parcel:hover{transform:scale(1.08)}.parcel.selected{border-color:var(--gold);box-shadow:0 0 0 5px #ffc95a55}.p1{left:12%;top:24%}.p2{left:31%;top:42%}.p3{left:52%;top:20%}.p4{left:68%;top:55%}.p5{left:82%;top:28%}
-    .weather-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#f5f8f6;border-radius:10px;padding:10px}.stat small{display:block;color:#667}.stat strong{font-size:18px}
-    .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.action{border:0;border-radius:10px;padding:11px 7px;background:#edf3ef;cursor:pointer}.action:hover{background:#dcebe1}.action.primary{background:var(--green);color:#102d1c;font-weight:800}
-    .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.score{background:#f4f7f5;border-radius:10px;padding:12px}.score span{display:block;font-size:12px;color:#667}.score b{font-size:22px}.bar{height:7px;background:#dfe7e2;border-radius:10px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);width:50%}
-    .weeks{display:flex;gap:5px;margin:14px 0}.week{flex:1;height:8px;border-radius:10px;background:#e1e6e3}.week.done{background:var(--green)}.week.current{background:var(--gold)}
-    .campaigns{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}.campaign{border:1px solid #e1e6e3;border-radius:12px;padding:12px;background:white;cursor:pointer}.campaign.active{outline:3px solid #55c98a55}.campaign .emoji{font-size:28px}.campaign b{display:block;font-size:13px}.campaign small{color:#667}
-    .log{height:112px;overflow:auto;background:#f7f8f6;border-radius:10px;padding:9px;font-size:13px}.log div{padding:4px 0;border-bottom:1px solid #e9ece8}
-    .modal{position:fixed;inset:0;background:#10243e99;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-card{max-width:520px;background:white;border-radius:16px;padding:22px}.modal-card button{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white;cursor:pointer}
-    @media(max-width:850px){.top{grid-template-columns:1fr}.campaigns{grid-template-columns:1fr 1fr}.modes{grid-template-columns:1fr}.weather-row{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}.tag{display:none}}
+    :root{--navy:#10243e;--navy2:#1b3555;--green:#55c98a;--gold:#ffc95a;--cream:#f6f0df;--sky:#87c9d6;--red:#df6b67;--ink:#17243a;--line:#dde6e1}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}
+    header{height:72px;padding:0 24px;display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+    .brand{font-size:21px;font-weight:850}.tag{margin-left:auto;color:#bde5d0;font-size:13px}.help{border:0;background:transparent;color:white;font-size:22px;cursor:pointer}
+    main{max-width:1180px;margin:auto;padding:24px}.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:18px}.panel{background:white;border-radius:16px;padding:18px;box-shadow:0 8px 24px #1c2c4a14}
+    h1,h2,h3,p{margin-top:0}h1{font-size:24px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.mode{border:2px solid #e2e7e4;background:white;border-radius:12px;padding:12px;text-align:left;cursor:pointer}.mode.active{border-color:#50a67b;background:#effaf4}.mode b,.mode small{display:block}.mode small{color:#6a756f;margin-top:3px}
+    #map{position:relative;height:330px;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#79bda3 0 32%,#93caa8 32% 55%,#c8bb74 55% 70%,#6d9f75 70%);box-shadow:inset 0 0 0 1px #afbead}.map-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff20 1px,transparent 1px),linear-gradient(90deg,#ffffff20 1px,transparent 1px);background-size:52px 52px}.parcel{position:absolute;width:70px;height:70px;border:3px solid #fff8;border-radius:12px;background:#277f5a99;color:white;font-size:27px;cursor:pointer;box-shadow:0 5px 14px #16392755}.parcel.selected{outline:4px solid var(--gold);border-color:#fff}.p1{left:12%;top:22%}.p2{left:43%;top:20%}.p3{right:12%;top:30%}.p4{left:30%;bottom:12%}.p5{right:24%;bottom:10%}
+    .region-head{display:flex;justify-content:space-between;align-items:center}.region-head h3{margin:12px 0 8px}.weather-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#f5f8f6;border-radius:10px;padding:10px}.stat small{display:block;color:#667}.stat strong{font-size:18px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.action{border:0;border-radius:10px;padding:11px 7px;background:#edf3ef;cursor:pointer}.action.primary{background:#dcefe4}.action:hover{filter:brightness(.97)}
+    .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.score{background:#f4f7f5;border-radius:10px;padding:12px}.score span{display:block;font-size:12px;color:#667}.score b{font-size:22px}.bar{height:7px;background:#dee5e1;border-radius:10px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);width:50%}.weeks{display:flex;gap:5px;margin:14px 0}.week{flex:1;height:8px;border-radius:10px;background:#e1e6e3}.week.done{background:var(--green)}.week.current{background:var(--gold)}
+    .campaigns{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}.campaign{border:1px solid #e1e6e3;border-radius:12px;padding:12px;background:white;cursor:pointer;text-align:left}.campaign.active{border:2px solid #4caa7b;background:#f1faf5}.campaign .emoji{font-size:24px}.campaign b,.campaign small{display:block}.campaign small{color:#667;margin-top:3px}.log{height:112px;overflow:auto;background:#f7f8f6;border-radius:10px;padding:9px;font-size:13px}.log div{padding:4px 0;border-bottom:1px solid #e9ece8}
+    .mode-panel{display:none}.mode-panel.active{display:block}.local-card,.sandbox-card{background:#eef5f1;border-radius:12px;padding:14px;margin-bottom:12px}.field-row{display:flex;gap:8px}.field-row input,.field-row select{flex:1;border:1px solid #cad7d0;border-radius:8px;padding:10px;background:white}.field-row button{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white}.mini-list{display:flex;gap:7px;flex-wrap:wrap}.mini-list button{border:1px solid #cad7d0;background:white;border-radius:999px;padding:7px 10px;cursor:pointer}.mini-list button.active{background:#dff3e8;border-color:#50a67b}
+    .modal{position:fixed;inset:0;background:#10243e99;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal.open{display:flex}.modal-card{max-width:520px;width:100%;background:white;border-radius:16px;padding:22px}.modal-card button{border:0;border-radius:9px;padding:10px 16px;background:var(--navy);color:white;cursor:pointer}
+    @media(max-width:850px){header{height:64px;padding:0 14px}.brand{font-size:17px}.tag{display:none}.top{grid-template-columns:1fr}main{padding:12px}.modes{grid-template-columns:1fr}.campaigns{grid-template-columns:1fr 1fr}.weather-row{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}.campaign:last-child{grid-column:1/-1}#map{height:300px}.parcel{width:58px;height:58px}}
   </style>
 </head>
 <body>
-<header><div style="font-size:26px">◷</div><div class="brand">TerraPulse Farm Navigators</div><span class="tag">NASA Farm Challenge 2025</span><button class="help" id="help" title="Hướng dẫn">?</button></header>
+<header><div style="font-size:26px">◷</div><div class="brand">TerraPulse Farm Navigators</div><span class="tag">NASA Farm Challenge 2025</span><button class="help" id="help" title="Hướng dẫn">ⓘ</button></header>
 <main>
   <div class="top">
     <section class="panel">
-      <h1>Chế độ B — Chiến dịch 5 châu lục</h1>
+      <h1 id="mode-title">Chế độ B — Chiến dịch 5 châu lục</h1>
       <div class="modes">
         <button class="mode" data-mode="A"><b>A · Local Navigator</b><small>Chơi tại vị trí thật</small></button>
         <button class="mode active" data-mode="B"><b>B · 5 khu vực</b><small>Chiến dịch mẫu</small></button>
         <button class="mode" data-mode="C"><b>C · Global Sandbox</b><small>Tự do toàn cầu</small></button>
       </div>
-      <div id="map"><div class="map-grid"></div><button class="parcel p1 selected" data-name="Lô 1">🌾</button><button class="parcel p2" data-name="Lô 2">🌱</button><button class="parcel p3" data-name="Lô 3">🌽</button><button class="parcel p4" data-name="Lô 4">🫘</button><button class="parcel p5" data-name="Lô 5">🥬</button></div>
-      <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="region-title" style="margin:12px 0 8px">Đồng bằng sông Cửu Long</h3><b id="week-label">Tuần 1/16</b></div>
-      <div class="weather-row">
-        <div class="stat"><small>🌡️ Nhiệt độ</small><strong id="temp">28.4°C</strong></div><div class="stat"><small>💧 Độ ẩm</small><strong id="humidity">82%</strong></div><div class="stat"><small>🌧️ Mưa</small><strong id="rain">1450 mm/năm</strong></div><div class="stat"><small>🌬️ Gió</small><strong id="wind">12.5 km/h</strong></div>
-      </div>
-      <div class="actions"><button class="action primary" data-action="water">💧 Tưới nước</button><button class="action" data-action="fertilizer">🌿 Bón phân</button><button class="action" data-action="crop">🌾 Trồng trọt</button><button class="action" data-action="livestock">🐄 Nuôi vật nuôi</button></div>
+
+      <div class="mode-panel" id="panel-A"><div class="local-card"><b>Vị trí của bạn</b><p id="location-status">Định vị để lấy khí hậu và dữ liệu vệ tinh gần nhất.</p><div class="field-row"><input id="latlng" placeholder="Ví dụ: 10.045, 105.746"><button id="locate">Dùng vị trí</button></div></div></div>
+      <div class="mode-panel" id="panel-C"><div class="sandbox-card"><b>Chọn khu vực khởi tạo</b><div class="mini-list" id="sandbox-regions"></div></div></div>
+
+      <div id="map"><div class="map-grid"></div><button class="parcel p1 selected" data-name="Lô 1">🌾</button><button class="parcel p2" data-name="Lô 2">🌱</button><button class="parcel p3" data-name="Lô 3">🌿</button><button class="parcel p4" data-name="Lô 4">🥕</button><button class="parcel p5" data-name="Lô 5">💧</button></div>
+      <div class="region-head"><h3 id="region-title">Đồng bằng sông Cửu Long</h3><b id="week-label">Tuần 1/16</b></div>
+      <div class="weather-row"><div class="stat"><small>🌡️ Nhiệt độ</small><strong id="temp">28.4°C</strong></div><div class="stat"><small>💧 Độ ẩm</small><strong id="humidity">82%</strong></div><div class="stat"><small>🌧️ Lượng mưa</small><strong id="rain">1450 mm</strong></div><div class="stat"><small>🌬️ Gió</small><strong id="wind">12.5 km/h</strong></div></div>
+      <div class="actions"><button class="action primary" data-action="water">💧 Tưới nước</button><button class="action" data-action="fertilizer">🌿 Bón phân</button><button class="action" data-action="crop">🌾 Trồng trọt</button><button class="action" data-action="livestock">🐄 Chăn nuôi</button></div>
     </section>
-    <aside class="panel">
-      <h2>Hồ sơ mùa vụ</h2>
-      <div class="score-grid">
-        <div class="score"><span>Điểm Bền vững</span><b id="sustain">72</b><div class="bar"><i id="sustain-bar"></i></div></div>
-        <div class="score"><span>Sức khỏe đất</span><b id="soil">68</b><div class="bar"><i id="soil-bar"></i></div></div>
-        <div class="score"><span>Nguồn nước</span><b id="water">65</b><div class="bar"><i id="water-bar"></i></div></div>
-        <div class="score"><span>Sinh học</span><b id="eco">74</b><div class="bar"><i id="eco-bar"></i></div></div>
-      </div>
-      <div class="weeks" id="weeks"></div>
-      <h3>Nhật ký</h3><div class="log" id="log"><div>Vào lô 1 để bắt đầu mùa vụ.</div><div>Dữ liệu dự phòng EcoCrop đã sẵn sàng.</div></div>
-    </aside>
+    <aside class="panel"><h2>Hồ sơ mùa vụ</h2><div class="score-grid"><div class="score"><span>Điểm Bền vững</span><b id="sustain">72</b><div class="bar"><i id="sustain-bar"></i></div></div><div class="score"><span>Sức khỏe đất</span><b id="soil">68</b><div class="bar"><i id="soil-bar"></i></div></div><div class="score"><span>Nguồn nước</span><b id="water">65</b><div class="bar"><i id="water-bar"></i></div></div><div class="score"><span>Sinh học</span><b id="eco">74</b><div class="bar"><i id="eco-bar"></i></div></div></div><div class="weeks" id="weeks"></div><h3>Nhật ký</h3><div class="log" id="log"><div>Vào lô 1 để bắt đầu mùa vụ.</div><div>Dữ liệu dự phòng EcoCrop đã sẵn sàng.</div></div></aside>
   </div>
   <section class="campaigns" id="campaigns"></section>
 </main>
@@ -58,27 +49,34 @@
 const regions=[
  {id:'01_asia_mekong',emoji:'🌾',name:'Đông Nam Á',detail:'Đồng bằng sông Cửu Long',temp:28.4,humidity:82,rain:1450,wind:12.5,soil:68,water:65,eco:74,crops:['lúa','ngô','khoai lang']},
  {id:'02_europe_med',emoji:'🫒',name:'Châu Âu',detail:'Địa Trung Hải',temp:22.1,humidity:58,rain:480,wind:18.2,soil:62,water:48,eco:70,crops:['ô-liu','nho','cà chua']},
- {id:'03_africa_sahel',emoji:'🌾',name:'Châu Phi',detail:'Sahel',temp:31.8,humidity:44,rain:620,wind:21.4,soil:55,water:42,eco:63,crops:['kê','lúa mạch cao','đậu']},
- {id:'04_americas_midwest',emoji:'🌽',name:'Trung Tây Mỹ',detail:'Hoa Kỳ',temp:17.6,humidity:66,rain:910,wind:15.8,soil:75,water:69,eco:71,crops:['ngô','đậu tương','lúa mì']},
- {id:'05_oceania_aus',emoji:'🌿',name:'Châu Đại Dương',detail:'Queensland',temp:24.9,humidity:52,rain:730,wind:24.1,soil:64,water:51,eco:68,crops:['bông','mía','lúa mì']}
+ {id:'03_africa_sahel',emoji:'🌾',name:'Châu Phi',detail:'Sahel',temp:31.8,humidity:44,rain:620,wind:21.4,soil:55,water:42,eco:63,crops:['kê','lúa mạch','đậu']},
+ {id:'04_americas_midwest',emoji:'🌽',name:'Châu Mỹ',detail:'Trung Tây Hoa Kỳ',temp:17.6,humidity:66,rain:910,wind:15.8,soil:75,water:69,eco:71,crops:['ngô','đậu tương','lúa mì']},
+ {id:'05_oceania_aus',emoji:'🌿',name:'Châu Đại Dương',detail:'Queensland, Úc',temp:24.9,humidity:52,rain:730,wind:24.1,soil:64,water:51,eco:68,crops:['bông','mía','lúa mì']}
 ];
 let selected=0,week=1,mode='B',values={sustain:72,soil:68,water:65,eco:74};
+const $=id=>document.getElementById(id);
 function clamp(n){return Math.max(0,Math.min(100,n))}
 function init(){
- const campaign=document.getElementById('campaigns');campaign.innerHTML=regions.map((r,i)=>`<button class="campaign ${i===0?'active':''}" data-region="${i}"><span class="emoji">${r.emoji}</span><b>${r.name}</b><small>${r.detail}</small></button>`).join('');
- renderWeeks();campaign.querySelectorAll('button').forEach(b=>b.onclick=()=>selectRegion(+b.dataset.region));
- document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;addLog(`Chuyển sang Chế độ ${mode}`)});
+ const campaign=$('campaigns');campaign.innerHTML=regions.map((r,i)=>`<button class="campaign ${i===0?'active':''}" data-region="${i}"><span class="emoji">${r.emoji}</span><b>${r.name}</b><small>${r.detail}</small></button>`).join('');
+ $('sandbox-regions').innerHTML=regions.map((r,i)=>`<button data-region="${i}" class="${i===0?'active':''}">${r.emoji} ${r.detail}</button>`).join('');
+ renderWeeks();updateScores();
+ campaign.querySelectorAll('button').forEach(b=>b.onclick=()=>selectRegion(+b.dataset.region));
+ $('sandbox-regions').querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sandbox-regions button').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectRegion(+b.dataset.region)});
+ document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
  document.querySelectorAll('.parcel').forEach(p=>p.onclick=()=>{document.querySelectorAll('.parcel').forEach(x=>x.classList.remove('selected'));p.classList.add('selected');addLog(`Đã chọn ${p.dataset.name}.`)});
  document.querySelectorAll('.action').forEach(b=>b.onclick=()=>action(b.dataset.action));
- document.getElementById('help').onclick=()=>showModal('Hướng dẫn chơi','Chọn một trong 5 khu vực hoặc một lô đất. Thực hiện tưới, bón phân, trồng trọt và theo dõi sức khỏe đất. Cố gắng duy trì điểm bền vững trên 60 trong suốt 16 tuần.');
- document.getElementById('close-modal').onclick=()=>document.getElementById('modal').classList.remove('open');
+ $('help').onclick=()=>showModal('Hướng dẫn chơi','Chọn một trong 5 khu vực hoặc một lô đất. Thực hiện tưới nước, bón phân, trồng trọt hoặc nuôi vật nuôi để theo dõi sức khỏe đất, nguồn nước và điểm bền vững trong 16 tuần.');
+ $('close-modal').onclick=()=>$('modal').classList.remove('open');
+ $('locate').onclick=locate;
 }
-function selectRegion(i){selected=i;const r=regions[i];document.querySelectorAll('.campaign').forEach((b,n)=>b.classList.toggle('active',n===i));document.getElementById('region-title').textContent=r.detail;document.getElementById('temp').textContent=r.temp+'°C';document.getElementById('humidity').textContent=r.humidity+'%';document.getElementById('rain').textContent=r.rain+' mm/năm';document.getElementById('wind').textContent=r.wind+' km/h';values={sustain:72,soil:r.soil,water:r.water,eco:r.eco};week=1;updateScores();renderWeeks();addLog(`Đã mở chiến dịch ${r.detail}. Cây gợi ý: ${r.crops.join(', ')}.`)}
-function action(a){const r=regions[selected];const names={water:'tưới nước',fertilizer:'bón phân',crop:'trồng trọt',livestock:'nuôi vật nuôi'};if(a==='water'){values.water=clamp(values.water-8);values.soil=clamp(values.soil+4);values.sustain=clamp(values.sustain+2)}if(a==='fertilizer'){values.soil=clamp(values.soil+6);values.eco=clamp(values.eco-3)}if(a==='crop'){values.eco=clamp(values.eco+4);values.sustain=clamp(values.sustain+3);values.soil=clamp(values.soil-2)}if(a==='livestock'){values.eco=clamp(values.eco-2);values.water=clamp(values.water-3);values.sustain=clamp(values.sustain+2)}week=Math.min(16,week+1);updateScores();renderWeeks();addLog(`Tuần ${week-1}: đã ${names[a]} tại ${r.detail}.`)}
-function updateScores(){document.getElementById('sustain').textContent=values.sustain;document.getElementById('soil').textContent=values.soil;document.getElementById('water').textContent=values.water;document.getElementById('eco').textContent=values.eco;for(const k of ['sustain','soil','water','eco'])document.getElementById(k+'-bar').style.width=values[k]+'%';document.getElementById('week-label').textContent=`Tuần ${week}/16`}
-function renderWeeks(){document.getElementById('weeks').innerHTML=Array.from({length:16},(_,i)=>`<i class="week ${i+1<week?'done':i+1===week?'current':''}"></i>`).join('')}
-function addLog(text){const log=document.getElementById('log');const row=document.createElement('div');row.textContent=text;log.prepend(row)}
-function showModal(title,text){document.getElementById('modal-title').textContent=title;document.getElementById('modal-text').textContent=text;document.getElementById('modal').classList.add('open')}
+function setMode(next){mode=next;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));document.querySelectorAll('.mode-panel').forEach(p=>p.classList.remove('active'));if(mode!=='B')$(`panel-${mode}`).classList.add('active');const titles={A:'Chế độ A — Bản đồ nông nghiệp địa phương',B:'Chế độ B — Chiến dịch 5 châu lục',C:'Chế độ C — Global Sandbox'};$('mode-title').textContent=titles[mode];addLog(`Đã chuyển sang Chế độ ${mode}.`)}
+function selectRegion(i){selected=i;week=1;const r=regions[i];document.querySelectorAll('.campaign').forEach((b,n)=>b.classList.toggle('active',n===i));$('region-title').textContent=r.detail;$('temp').textContent=r.temp+'°C';$('humidity').textContent=r.humidity+'%';$('rain').textContent=r.rain+' mm';$('wind').textContent=r.wind+' km/h';values={sustain:clamp(72+(i===3?5:0)),soil:r.soil,water:r.water,eco:r.eco};updateScores();renderWeeks();addLog(`Đã mở ${r.detail}. Cây phù hợp: ${r.crops.join(', ')}.`)}
+function action(a){const r=regions[selected],names={water:'tưới nước',fertilizer:'bón phân',crop:'trồng trọt',livestock:'nuôi vật nuôi'};if(a==='water'){values.water=clamp(values.water+4);values.soil=clamp(values.soil+1)}if(a==='fertilizer'){values.soil=clamp(values.soil+5);values.eco=clamp(values.eco-1)}if(a==='crop'){values.sustain=clamp(values.sustain+3);values.eco=clamp(values.eco+2);values.water=clamp(values.water-2)}if(a==='livestock'){values.eco=clamp(values.eco-2);values.soil=clamp(values.soil-1);values.sustain=clamp(values.sustain+2)}week=Math.min(16,week+1);updateScores();renderWeeks();addLog(`Đã ${names[a]} tại ${r.detail}; ${r.crops.join(', ')}.`)}
+function updateScores(){[['sustain','sustain-bar'],['soil','soil-bar'],['water','water-bar'],['eco','eco-bar']].forEach(([key,bar])=>{$(key).textContent=values[key];$(bar).style.width=values[key]+'%'})}
+function renderWeeks(){ $('week-label').textContent=`Tuần ${week}/16`; $('weeks').innerHTML=Array.from({length:16},(_,i)=>`<i class="week ${i+1<week?'done':i+1===week?'current':''}"></i>`).join('') }
+function addLog(text){const row=document.createElement('div');row.textContent=text;$('log').prepend(row)}
+function showModal(title,text){$('modal-title').textContent=title;$('modal-text').textContent=text;$('modal').classList.add('open')}
+function locate(){if(!navigator.geolocation){$('location-status').textContent='Trình duyệt không hỗ trợ định vị.';return}$('location-status').textContent='Đang lấy vị trí…';navigator.geolocation.getCurrentPosition(pos=>{const lat=pos.coords.latitude.toFixed(3),lon=pos.coords.longitude.toFixed(3);$('latlng').value=`${lat}, ${lon}`;$('location-status').textContent=`Đã nhận vị trí ${lat}, ${lon}. Hãy chọn lô và bắt đầu mùa vụ.`;addLog(`Đã định vị tại ${lat}, ${lon}.`)},()=>{$('location-status').textContent='Không thể truy cập vị trí. Hãy nhập kinh độ, vĩ độ thủ công.'},{enableHighAccuracy:true,timeout:8000})}
 init();
 </script>
 </body>

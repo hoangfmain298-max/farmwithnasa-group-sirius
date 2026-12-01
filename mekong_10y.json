@@ -1,0 +1,10 @@
+{
+  "location": "Mekong Delta",
+  "period": "2016-2025",
+  "unit": "annual",
+  "records": [
+    { "year": 2016, "temperature_c": 27.9, "rainfall_mm": 1480, "drought_months": 2, "flood_months": 3 },
+    { "year": 2020, "temperature_c": 28.3, "rainfall_mm": 1390, "drought_months": 3, "flood_months": 2 },
+    { "year": 2025, "temperature_c": 29.1, "rainfall_mm": 1260, "drought_months": 4, "flood_months": 2 }
+  ]
+}

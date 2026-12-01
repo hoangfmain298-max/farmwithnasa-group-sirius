@@ -1,0 +1,15 @@
+{
+  "id": "02_europe_med",
+  "region": "Mediterranean",
+  "country": "Spain",
+  "coordinates": { "lat": 39.4699, "lon": -0.3763 },
+  "climate": {
+    "temperature_c": 22.1,
+    "humidity_percent": 58,
+    "rainfall_mm": 480,
+    "wind_speed_kmh": 18.2
+  },
+  "drought_risk": "high",
+  "flood_risk": "low",
+  "recommended_crops": ["olive", "grape", "tomato"]
+}

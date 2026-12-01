@@ -1,0 +1,15 @@
+{
+  "id": "04_americas_midwest",
+  "region": "American Midwest",
+  "country": "United States",
+  "coordinates": { "lat": 41.8781, "lon": -87.6298 },
+  "climate": {
+    "temperature_c": 17.6,
+    "humidity_percent": 66,
+    "rainfall_mm": 910,
+    "wind_speed_kmh": 15.8
+  },
+  "drought_risk": "medium",
+  "flood_risk": "medium",
+  "recommended_crops": ["maize", "soybean", "wheat"]
+}

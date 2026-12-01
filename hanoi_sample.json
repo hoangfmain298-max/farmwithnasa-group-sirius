@@ -1,0 +1,17 @@
+{
+  "location": "Hanoi",
+  "coordinates": { "lat": 21.0285, "lon": 105.8542 },
+  "alert": {
+    "type": "heavy_rain",
+    "severity": "medium",
+    "probability_percent": 68,
+    "valid_until": "2026-12-02T18:00:00+07:00"
+  },
+  "weather": {
+    "temperature_c": 23.5,
+    "humidity_percent": 86,
+    "rainfall_mm": 42,
+    "wind_speed_kmh": 14
+  },
+  "recommendation": "Tránh để nước ứ đọng và kiểm tra hệ thống thoát nước."
+}

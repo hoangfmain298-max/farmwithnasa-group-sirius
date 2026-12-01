@@ -1,0 +1,15 @@
+{
+  "id": "01_asia_mekong",
+  "region": "Mekong Delta",
+  "country": "Vietnam",
+  "coordinates": { "lat": 10.0452, "lon": 105.7469 },
+  "climate": {
+    "temperature_c": 28.4,
+    "humidity_percent": 82,
+    "rainfall_mm": 1450,
+    "wind_speed_kmh": 12.5
+  },
+  "drought_risk": "medium",
+  "flood_risk": "high",
+  "recommended_crops": ["rice", "maize", "sweet_potato"]
+}

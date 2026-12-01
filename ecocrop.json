@@ -1,0 +1,32 @@
+{
+  "crops": [
+    {
+      "name": "rice",
+      "temperature_range_c": [20, 35],
+      "rainfall_range_mm": [1000, 2500],
+      "soil_ph_range": [5.5, 7.5],
+      "suitable_regions": ["mekong", "sahel", "tropical"]
+    },
+    {
+      "name": "maize",
+      "temperature_range_c": [18, 32],
+      "rainfall_range_mm": [600, 1200],
+      "soil_ph_range": [5.5, 7.5],
+      "suitable_regions": ["midwest", "mekong", "subtropical"]
+    },
+    {
+      "name": "millet",
+      "temperature_range_c": [25, 35],
+      "rainfall_range_mm": [300, 800],
+      "soil_ph_range": [5.0, 7.5],
+      "suitable_regions": ["sahel", "semi_arid"]
+    },
+    {
+      "name": "olive",
+      "temperature_range_c": [15, 30],
+      "rainfall_range_mm": [400, 700],
+      "soil_ph_range": [5.5, 8.5],
+      "suitable_regions": ["mediterranean", "semi_arid"]
+    }
+  ]
+}

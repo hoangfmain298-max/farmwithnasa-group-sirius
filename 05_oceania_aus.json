@@ -1,0 +1,15 @@
+{
+  "id": "05_oceania_aus",
+  "region": "Central Queensland",
+  "country": "Australia",
+  "coordinates": { "lat": -23.3791, "lon": 150.5100 },
+  "climate": {
+    "temperature_c": 24.9,
+    "humidity_percent": 52,
+    "rainfall_mm": 730,
+    "wind_speed_kmh": 24.1
+  },
+  "drought_risk": "high",
+  "flood_risk": "low",
+  "recommended_crops": ["cotton", "sugarcane", "wheat"]
+}

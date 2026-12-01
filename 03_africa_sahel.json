@@ -1,0 +1,15 @@
+{
+  "id": "03_africa_sahel",
+  "region": "Sahel",
+  "country": "Senegal",
+  "coordinates": { "lat": 14.4974, "lon": -14.4524 },
+  "climate": {
+    "temperature_c": 31.8,
+    "humidity_percent": 44,
+    "rainfall_mm": 620,
+    "wind_speed_kmh": 21.4
+  },
+  "drought_risk": "high",
+  "flood_risk": "medium",
+  "recommended_crops": ["millet", "sorghum", "cowpea"]
+}
